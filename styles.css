@@ -99,7 +99,7 @@ figcaption { color: var(--muted); }
 
 .persona {
   display: grid;
-  grid-template-columns: minmax(100px, 179px) minmax(0, 1fr);
+  grid-template-columns: minmax(100px, 144px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1rem, 4vw, 2.5rem);
   padding: clamp(1rem, 4vw, 2rem);
