@@ -204,7 +204,7 @@ figcaption { color: var(--muted); }
 
 .enactment-setup {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(128px, 16vw, 176px);
+  grid-template-columns: minmax(0, 1fr) 88px;
   align-items: start;
   gap: var(--grid-gap);
   margin-block: var(--content-gap);
@@ -214,7 +214,7 @@ figcaption { color: var(--muted); }
 .enactment-setup h4 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .enactment-setup p { max-width: 64ch; }
 .enactment-setup img { aspect-ratio: 1; object-fit: cover; object-position: center 25%; }
-.enactment-setup figcaption { margin-top: .4rem; }
+.enactment-setup figcaption { margin-top: .35rem; font-size: .75rem; line-height: 1.3; }
 
 .app-prototype {
   display: grid;
@@ -235,5 +235,5 @@ figcaption { color: var(--muted); }
 
 @media (max-width: 520px) {
   .enactment-setup { grid-template-columns: minmax(0, 1fr); }
-  .enactment-setup figure { width: min(100%, 144px); }
+  .enactment-setup figure { width: min(100%, 88px); }
 }
