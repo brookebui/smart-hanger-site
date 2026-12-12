@@ -13,7 +13,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font: 1rem/1.65 system-ui, -apple-system, sans-serif;
+  font: 1rem/1.65 Lexend, system-ui, -apple-system, sans-serif;
 }
 
 a { color: inherit; text-underline-offset: .22em; }
@@ -42,7 +42,7 @@ figcaption { color: var(--muted); }
 .navigation a:hover { text-decoration: underline; }
 .brand { font-weight: 750; }
 .hero-layout { grid-template-columns: .85fr 1.15fr; align-items: center; padding-block: clamp(2.5rem, 7vw, 5.5rem); }
-.hero h1 { font-size: clamp(4rem, 9vw, 8rem); line-height: .9; letter-spacing: -.075em; }
+.hero h1 { font-size: clamp(4rem, 9vw, 8rem); line-height: .9; letter-spacing: -.065em; }
 .hero .lede { font-size: clamp(1.1rem, 2.4vw, 1.55rem); max-width: 30ch; margin-top: 1.25rem; }
 .hero figcaption, .hero .eyebrow { color: var(--mint); }
 
