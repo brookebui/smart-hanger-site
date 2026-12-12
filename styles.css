@@ -204,12 +204,17 @@ figcaption { color: var(--muted); }
 
 .enactment-setup {
   display: grid;
-  grid-template-columns: 128px minmax(0, 64ch);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) clamp(128px, 16vw, 176px);
+  align-items: start;
   gap: var(--grid-gap);
   margin-block: var(--content-gap);
+  padding: var(--content-gap);
+  border: 1px solid var(--line);
 }
 .enactment-setup h4 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.enactment-setup p { max-width: 64ch; }
+.enactment-setup img { aspect-ratio: 1; object-fit: cover; object-position: center 25%; }
+.enactment-setup figcaption { margin-top: .4rem; }
 
 .app-prototype {
   display: grid;
@@ -230,5 +235,5 @@ figcaption { color: var(--muted); }
 
 @media (max-width: 520px) {
   .enactment-setup { grid-template-columns: minmax(0, 1fr); }
-  .enactment-setup figure { max-width: 112px; }
+  .enactment-setup figure { width: min(100%, 144px); }
 }
