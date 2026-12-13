@@ -51,7 +51,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
-  scroll-snap-type: y proximity;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -94,11 +93,6 @@ blockquote { text-indent: -.42em; } /* the opening mark hangs outside the text e
 
 .wrap { width: min(70rem, 100% - 3rem); margin-inline: auto; }
 
-/* Panels. The page is a run of panels and each one is a stop for the scroll.
-   Here they follow one another as an ordinary page, and the scroll only
-   settles on a panel's top when it stops nearby. In a window big enough to
-   hold them (see "Full screens" below) each panel fills the screen. */
-.panel, .hero { scroll-snap-align: start; }
 .panel { padding-block: var(--panel-y); }
 .panel--intro, .panel--figure { padding-top: 0; }
 .panel--intro .overview { margin-top: var(--panel-y); }
@@ -1212,11 +1206,7 @@ img.feature-visual { object-fit: cover; object-position: 50% 44%; }
   .video-slot { padding: 1.1rem 1.25rem; }
 }
 
-/* Full screens. In a window wide and tall enough to hold a panel, every panel
-   is one screen high with its content centred, and the scroll moves exactly
-   one panel at a time. A panel that still needs more room than the window
-   simply grows, and scrolls freely until its end. The height is capped so a
-   very tall window (or a full-page capture) cannot stretch the panels. */
+/* Full screens on large viewports, with taller panels flowing naturally. */
 
 @media (min-width: 54rem) and (min-height: 40rem) {
   :root {
@@ -1224,14 +1214,13 @@ img.feature-visual { object-fit: cover; object-position: 50% 44%; }
     --stack: clamp(1.25rem, 4svh, 2.5rem);
   }
   /* In a shorter window the type steps down a little so each panel still fits. */
-  html { font-size: clamp(87.5%, 2.1svh, 100%); scroll-padding-top: 0; scroll-snap-type: y mandatory; }
+  html { font-size: clamp(87.5%, 2.1svh, 100%); scroll-padding-top: 0; }
 
   .panel, .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     min-height: var(--screen);
-    scroll-snap-stop: always;
   }
   /* The header lies over the top of every panel. */
   .panel { padding-block: calc(var(--header-h) + 1rem) 1.5rem; }

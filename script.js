@@ -114,10 +114,14 @@
 
   let ticking = false;
   const onScroll = () => {
-    if (locked) holdLock(hasScrollEnd ? 800 : 300);
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { ticking = false; updateHeader(); updateCurrent(); });
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (locked) holdLock(hasScrollEnd ? 800 : 150);
+      updateHeader();
+      updateCurrent();
+    });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { onScroll(); placePill(); }, { passive: true });
@@ -125,103 +129,6 @@
   updateCurrent();
   // Link widths change when the web font arrives.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
-
-  // One screen per scroll. Where the panels are full screens (the same test as
-  // the "Full screens" block in styles.css), a push of the wheel or trackpad,
-  // or an arrow key, moves to the next panel however small the push was. The
-  // stylesheet's scroll snapping still covers touch, the scrollbar and a page
-  // without this script. A panel taller than the window is left to scroll
-  // normally until its edge is reached.
-  const screens = window.matchMedia('(min-width: 54rem) and (min-height: 40rem)');
-  const panels = [...document.querySelectorAll('.hero, .panel')];
-  let busy = false; // a move between panels is running
-  let coasting = false; // swallowing what is left of the push that caused it
-  let busyTimer = 0;
-  let lastWheel = 0;
-  let lastSize = 0;
-  let pushed = 0;
-
-  // The panel under the top edge of the window, and the one to move to.
-  const nextPanel = (direction) => {
-    let index = 0;
-    panels.forEach((panel, i) => { if (panel.getBoundingClientRect().top <= 1) index = i; });
-    const box = panels[index].getBoundingClientRect();
-    if (direction > 0 && box.bottom > window.innerHeight + 1) return null;
-    if (direction < 0 && box.top < -1) return null;
-    return panels[index + direction] || null;
-  };
-
-  const endMove = () => {
-    clearTimeout(busyTimer);
-    if (!busy) return;
-    busy = false;
-    coasting = true;
-  };
-  const watchMove = (wait) => {
-    clearTimeout(busyTimer);
-    busyTimer = setTimeout(endMove, wait);
-  };
-  if (hasScrollEnd) window.addEventListener('scrollend', endMove);
-  window.addEventListener('scroll', () => { if (busy) watchMove(hasScrollEnd ? 1000 : 160); }, { passive: true });
-
-  const moveTo = (panel, direction) => {
-    const box = panel.getBoundingClientRect();
-    // Going back into a panel taller than the window lands on its end.
-    const offset = direction > 0 ? box.top : Math.max(box.top, box.bottom - window.innerHeight);
-    busy = true;
-    watchMove(1200);
-    window.scrollTo({ top: window.scrollY + offset, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-  };
-
-  window.addEventListener('wheel', (event) => {
-    // A wheel event that cannot be cancelled is already scrolling the page:
-    // leave that one to the browser and its snapping.
-    if (!screens.matches || !event.cancelable || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1;
-    const size = Math.abs(event.deltaY) * unit;
-    const gap = event.timeStamp - lastWheel;
-    // A new push starts after a pause, or when the wheel speeds up again.
-    const fresh = gap > 160 || size > lastSize * 1.5 + 6;
-    lastWheel = event.timeStamp;
-    lastSize = size;
-
-    if (busy || (coasting && !fresh)) {
-      event.preventDefault();
-      return;
-    }
-    coasting = false;
-    if (gap > 160) pushed = 0;
-
-    const direction = Math.sign(event.deltaY);
-    const target = nextPanel(direction);
-    if (!target) {
-      pushed = 0;
-      return;
-    }
-    event.preventDefault();
-    pushed += event.deltaY * unit;
-    if (Math.abs(pushed) < 24) return;
-    pushed = 0;
-    moveTo(target, direction);
-  }, { passive: false });
-
-  window.addEventListener('keydown', (event) => {
-    if (!screens.matches || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-    // Form controls keep their own keys: the feature demos use the arrows.
-    if (event.target.closest && event.target.closest('input, textarea, select, button, [contenteditable]')) return;
-    let direction = 0;
-    if (event.key === 'ArrowDown' || event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey)) direction = 1;
-    else if (event.key === 'ArrowUp' || event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)) direction = -1;
-    if (!direction) return;
-    if (busy) {
-      event.preventDefault();
-      return;
-    }
-    const target = nextPanel(direction);
-    if (!target) return;
-    event.preventDefault();
-    moveTo(target, direction);
-  });
 
   // Nudge the hero hanger so it swings from its peg again.
   const stage = document.querySelector('.hero-stage');
