@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Smart Hanger, an SI 612 case study on choosing weather-ready outfits from clothes you already own.">
+  <meta name="theme-color" content="#f8f5ee">
   <title>Smart Hanger | SI 612 Case Study</title>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..800&amp;family=Lexend+Exa:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -16,215 +19,592 @@
     <nav class="wrap navigation" aria-label="Main navigation">
       <a class="brand" href="#top">Smart Hanger</a>
       <ul>
+        <li><a href="#overview">Intro</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="#system">System</a></li>
+        <li><a href="#system">Features</a></li>
         <li><a href="#prototype">Prototype</a></li>
+        <li><a href="#proposal">Full system</a></li>
         <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#appendix">Appendix</a></li>
       </ul>
     </nav>
   </header>
+
   <main id="main">
     <section class="hero">
-      <div class="wrap split hero-layout">
-        <div>
-          <p class="eyebrow">SI 612 - Team 4</p>
-          <h1>Smart<br> Hanger</h1>
-          <p class="lede">Choose a weather-ready outfit from clothes you already own.</p>
+      <div class="hero-inner">
+        <div class="hero-stage">
+          <img class="hero-shot" src="assets/hanger.jpg" width="1272" height="848" alt="White Smart Hanger with a small screen showing the weather and a garment recommendation" fetchpriority="high">
+          <h1><span class="hero-word hero-word--smart">Smart</span> <span class="hero-word hero-word--hanger">Hanger</span></h1>
         </div>
-        <figure>
-          <img src="assets/hanger.jpg" width="1272" height="848" alt="White Smart Hanger with a small screen showing the weather and a garment recommendation" fetchpriority="high">
-          <figcaption>Smart Hanger concept render</figcaption>
-        </figure>
+        <div class="hero-notes">
+          <p class="lede">Choose a weather-ready outfit from clothes you already own.</p>
+          <p class="hero-meta">SI 612, Team 4<br>Smart Hanger concept render</p>
+          <a class="hero-next" href="#overview" aria-label="Go to the introduction"></a>
+        </div>
       </div>
     </section>
 
-    <div class="project-overview">
-      <dl class="wrap project-facts">
-        <div><dt>Team</dt><dd>Kaitlyn Jang, Anh Vo, Brooke Bui, and Jenny Do</dd></div>
-        <div><dt>Course</dt><dd>SI 612 · Pervasive Design</dd></div>
-        <div><dt>Project work</dt><dd>Research, interaction design, and physical prototyping</dd></div>
-      </dl>
-    </div>
-
-    <section id="research" class="wrap section">
-      <p class="eyebrow">Motivation &amp; research</p>
-      <h2>Getting dressed takes real thought</h2>
-      <p class="intro">For young adults juggling class, work, and social plans, even a familiar closet can take time to navigate. Weather, dress codes, and comfort compete when it’s time to decide what to wear.</p>
-      <p class="design-question">How might we help young adults choose an outfit that fits their day, using the clothes they already own?</p>
-
-      <section id="survey" class="research-block">
-        <h3>Survey findings</h3>
-        <p>Twenty people ages 18–29 answered our survey about outfit choices, habits, and how they use their wardrobes. Fourteen respondents were ages 18–24 and six were ages 25–29.</p>
-        <div class="stats">
-          <div><strong>75%</strong><p>Make intentional outfit choices every day or almost every day.</p></div>
-          <div><strong>80%</strong><p>Frequently rely on familiar, go-to outfits.</p></div>
-          <div><strong>65%</strong><p>Regularly wear about half or three-quarters of their wardrobe.</p></div>
+    <section id="overview" class="panel panel--intro">
+      <div class="project-overview">
+        <dl class="wrap project-facts">
+          <div><dt>Team</dt><dd>Kaitlyn Jang, Anh Vo, Brooke Bui, and Jenny Do</dd></div>
+          <div><dt>Course</dt><dd>SI 612, Pervasive Design</dd></div>
+          <div><dt>Project work</dt><dd>Research, interaction design, and physical prototyping</dd></div>
+        </dl>
+      </div>
+      <div class="wrap overview">
+        <div class="overview-text">
+          <p class="label">Product introduction</p>
+          <h2>A hanger that shows what’s ready to wear</h2>
+          <p class="intro">Smart Hanger is a clothes hanger with a small screen, paired with a companion app. Each hanger shows the day’s weather, one status for the garment it holds, and a short reason. In the app, you can browse your closet and compare outfits. Pick one and its hanger lights up so you can find it.</p>
         </div>
-        <p class="note">“Frequently” means a rating of 4 or 5 out of 5.</p>
-        <p>Weather (15 of 20) and occasion or activity (14 of 20) were rated very or extremely important. Fourteen respondents decided what to wear in 10 minutes or less. That gave us a short window to surface what mattered.</p>
-      </section>
-
-      <section id="diary" class="research-block">
-        <h3>Diary study findings</h3>
-        <p>Four participants logged their daily outfits and the situations they dressed for over several days. Their entries showed how a choice could change from planning to trying on an outfit to wearing it out.</p>
-        <div class="diary-findings">
-          <article>
-            <h4>Dress expectations were hard to read</h4>
-            <p>One participant was unsure what people at a client’s office typically wore and wanted to choose something that fit in.</p>
-          </article>
-          <article>
-            <h4>Familiar outfits felt dependable</h4>
-            <blockquote>“I wear this outfit often, and I like how it looks.”</blockquote>
-          </article>
-          <article>
-            <h4>Fit and time changed the plan</h4>
-            <p>One participant found that a planned work outfit felt uncomfortable when tried on. A diary entry also described skipping earrings because there was no time left.</p>
-          </article>
-          <article>
-            <h4>The commute mattered, too</h4>
-            <p>One participant planned for a 20-minute walk to the bus by choosing comfortable tennis shoes and a jacket they could take off if they got warm.</p>
-          </article>
-        </div>
-        <p class="note">Examples from diary entries in the M2 formative research presentation.</p>
-      </section>
-
-      <section id="persona" class="research-block persona">
-        <img src="assets/taylor.png" alt="Taylor Kim persona portrait from the formative research deck" width="358" height="452" loading="lazy">
-        <div>
-          <p class="eyebrow">Research persona</p>
-          <h3>Taylor Kim</h3>
-          <p>22 · University student · Ann Arbor, MI</p>
-          <blockquote>“I want to feel comfortable and confident in what I wear, but it’s often a lot to think about.”</blockquote>
-          <p>Taylor balances classes, a social life, and part-time work. On busy days, Taylor wants a quick way to account for the weather and occasion, remember what’s available, and find combinations that still feel personal.</p>
-        </div>
-      </section>
-
-      <section id="journey-map" class="research-block">
-        <h3>User journey map</h3>
-        <p>Our team mapped Taylor’s daily outfit experience across five stages. Evaluating options was the low point: an outfit could suit the day on paper and still feel wrong once tried on.</p>
-        <figure class="journey-map">
-          <a href="assets/journey-map.png" aria-label="Open the original journey map at full size">
-            <img src="assets/journey-map.png" width="2584" height="1800" loading="lazy" alt="Original M2 Daily Outfit Experience journey map, showing Taylor’s actions, evidence, touchpoints, emotions, and design opportunities across five stages.">
-          </a>
-          <figcaption>Original M2 journey map. <a href="assets/journey-map.png">Open the full-size image</a>.</figcaption>
+        <figure class="display-figure">
+          <div class="display-stage">
+            <div class="tag-wrap">
+              <div class="tag">
+                <div class="tag-screen">
+                  <p class="tag-top"><span>Today</span><span>9:41</span></p>
+                  <p class="tag-weather">
+                    <svg viewBox="0 0 48 34" aria-hidden="true" focusable="false"><circle class="tag-sun" cx="15" cy="11" r="8"/><path class="tag-cloud" d="M14 31h20a8 8 0 0 0 1.2-15.9A11 11 0 0 0 14.6 17 7.2 7.2 0 0 0 14 31Z"/></svg>
+                    <span class="tag-temp">48°</span>
+                    <span class="tag-range">H 52° L 39°</span>
+                    <span class="callout">Weather</span>
+                  </p>
+                  <p class="tag-reason">Partly cloudy · light jacket<span class="callout">Reason</span></p>
+                  <p class="tag-status"><b>Recommended!</b><span class="callout">Status</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>What the hanger’s screen shows, redrawn from our concept render.</figcaption>
         </figure>
+        <div class="overview-points">
+          <div>
+            <h3>Who it’s for</h3>
+            <p>Young adults juggling class, work, and social plans who rely on go-to outfits and forget what else they own.</p>
+          </div>
+          <div>
+            <h3>Value proposition</h3>
+            <p>See what’s ready to wear at a glance, and find new ways to use the clothes you already own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="band-sage">
+      <div class="panel">
+        <div class="wrap motivation">
+          <div>
+            <p class="label">Motivation &amp; research</p>
+            <h2>Getting dressed takes real thought</h2>
+            <p class="intro">For young adults juggling class, work, and social plans, even a familiar closet can take time to navigate. Weather, dress codes, and comfort compete when it’s time to decide what to wear.</p>
+          </div>
+          <div class="question">
+            <ul class="factors" role="list">
+              <li><span>Weather</span></li>
+              <li><span>Dress codes</span></li>
+              <li><span>Comfort</span></li>
+            </ul>
+            <p class="design-question">How might we help young adults choose an outfit that fits their day, using the clothes they already own?</p>
+          </div>
+        </div>
+      </div>
+
+      <section id="survey" class="panel">
+        <div class="wrap">
+          <div class="head head--top">
+            <h3 class="title">Survey findings</h3>
+            <p class="lead">Twenty people ages 18–29 answered our survey about outfit choices, habits, and how they use their wardrobes. Fourteen respondents were ages 18–24 and six were ages 25–29.</p>
+          </div>
+          <div class="stats" data-reveal>
+            <div class="stat">
+              <strong>75%</strong>
+              <div class="rack" role="img" aria-label="15 of 20 respondents">
+                <span class="rod"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                <span class="rod"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <p>Make intentional outfit choices every day or almost every day.</p>
+            </div>
+            <div class="stat">
+              <strong>80%</strong>
+              <div class="rack" role="img" aria-label="16 of 20 respondents">
+                <span class="rod"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                <span class="rod"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <p>Frequently rely on familiar, go-to outfits.</p>
+            </div>
+            <div class="stat">
+              <strong>65%</strong>
+              <div class="rack" role="img" aria-label="13 of 20 respondents">
+                <span class="rod"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                <span class="rod"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <p>Regularly wear about half or three-quarters of their wardrobe.</p>
+            </div>
+          </div>
+          <p class="note">Each hanger is one of 20 respondents. “Frequently” means a rating of 4 or 5 out of 5.</p>
+          <ul class="tallies" role="list">
+            <li><span class="bar" style="--n: 15" aria-hidden="true"></span><p><strong>15 of 20</strong> rated weather very or extremely important.</p></li>
+            <li><span class="bar" style="--n: 14" aria-hidden="true"></span><p><strong>14 of 20</strong> rated occasion or activity very or extremely important.</p></li>
+            <li><span class="bar" style="--n: 14" aria-hidden="true"></span><p><strong>14 of 20</strong> decided what to wear in 10 minutes or less.</p></li>
+          </ul>
+          <p class="takeaway">That gave us a short window to surface what mattered.</p>
+        </div>
       </section>
 
-      <section id="enactments" class="research-block">
-        <h3>What we learned from two user enactments</h3>
-        <p>Participants used printed hanger tags and a companion app prototype to simulate choosing an outfit at their closet. We observed how they read the tags, when they turned to the app, and whether the suggestions still fit when the weather changed.</p>
-        <div class="enactment-findings">
-          <p class="eyebrow" aria-hidden="true">What we observed</p>
-          <p class="eyebrow" aria-hidden="true">How it shaped the design</p>
-          <article class="enactment-row">
-            <div><h4>Garment labels can be ambiguous</h4><p>One participant read “frequently worn” as a sign of dirtiness. The other read it as a sign of comfort.</p></div>
-            <p>Show one clear status with a short reason. A dirty status takes priority.</p>
-          </article>
-          <article class="enactment-row">
-            <div><h4>People want different levels of help</h4><p>One participant tried suggestions first. The other started without them.</p></div>
-            <p>Let people choose how much help they get with Facts, Picks, or Outfit.</p>
-          </article>
-          <article class="enactment-row">
-            <div><h4>Forecast changes affect outfit choices</h4><p>One participant preferred the app when rain was coming. A participant skipped suggestions that stayed the same after the forecast changed.</p></div>
-            <p>Use the day’s forecast to update suggestions and show why an item fits the current conditions.</p>
-          </article>
+      <section id="diary" class="panel">
+        <div class="wrap">
+          <div class="head head--top">
+            <h3 class="title">Diary study findings</h3>
+            <p class="lead">Four participants logged their daily outfits and the situations they dressed for over several days. Their entries showed how a choice could change from planning to trying on an outfit to wearing it out.</p>
+          </div>
+          <ul class="hung" role="list">
+            <li>
+              <article>
+                <h4>Dress expectations were hard to read</h4>
+                <p>One participant was unsure what people at a client’s office typically wore and wanted to choose something that fit in.</p>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h4>Familiar outfits felt dependable</h4>
+                <blockquote>“I wear this outfit often, and I like how it looks.”</blockquote>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h4>Fit and time changed the plan</h4>
+                <p>One participant found that a planned work outfit felt uncomfortable when tried on. A diary entry also described skipping earrings because there was no time left.</p>
+              </article>
+            </li>
+            <li>
+              <article>
+                <h4>The commute mattered, too</h4>
+                <p>One participant planned for a 20-minute walk to the bus by choosing comfortable tennis shoes and a jacket they could take off if they got warm.</p>
+              </article>
+            </li>
+          </ul>
+          <p class="note">Examples from diary entries in the M2 formative research presentation.</p>
+        </div>
+      </section>
+
+      <section id="persona" class="panel band-mint">
+        <div class="wrap persona">
+          <div class="persona-id">
+            <img src="assets/taylor.png" alt="Taylor Kim persona portrait from the formative research deck" width="358" height="452">
+            <p class="label">Research persona</p>
+            <h3 class="title">Taylor Kim</h3>
+          </div>
+          <div class="persona-body">
+            <blockquote>“I want to feel comfortable and confident in what I wear, but it’s often a lot to think about.”</blockquote>
+            <dl class="persona-facts">
+              <div><dt>Age</dt><dd>22</dd></div>
+              <div><dt>Occupation</dt><dd>University student</dd></div>
+              <div><dt>Location</dt><dd>Ann Arbor, MI</dd></div>
+            </dl>
+            <p>Taylor balances classes, a social life, and part-time work. On busy days, Taylor wants a quick way to:</p>
+            <ul class="wants">
+              <li>Account for the weather and occasion</li>
+              <li>Remember what’s available</li>
+              <li>Find combinations that still feel personal</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey-map" class="panel">
+        <div class="wrap">
+          <div class="head head--top">
+            <h3 class="title">User journey map</h3>
+            <p class="lead">Our team mapped Taylor’s daily outfit experience across five stages. Evaluating options was the low point: an outfit could suit the day on paper and still feel wrong once tried on.</p>
+          </div>
+          <div class="journey" data-reveal>
+            <ol role="list">
+              <li style="--mood: .32">
+                <h4>Understand context</h4>
+                <div class="mood-zone"><p class="mood">Uncertain</p></div>
+                <p class="mood-note">Unknown dress expectations; forecast and activities introduce trade-offs.</p>
+                <dl>
+                  <dt>Pain point</dt><dd>Missing situational information</dd>
+                  <dt>Opportunity</dt><dd>Make the day’s conditions and expectations easier to interpret.</dd>
+                </dl>
+              </li>
+              <li style="--mood: .76">
+                <h4>Recall outfits</h4>
+                <div class="mood-zone"><p class="mood">Reassured</p></div>
+                <p class="mood-note">Familiar outfits simplify the choice, but other clothes may remain overlooked.</p>
+                <dl>
+                  <dt>Pain point</dt><dd>Hidden items or unavailable clothes</dd>
+                  <dt>Opportunity</dt><dd>Help recall owned, wearable options with little manual effort.</dd>
+                </dl>
+              </li>
+              <li class="is-low" style="--mood: 0">
+                <h4>Evaluate options</h4>
+                <div class="mood-zone"><p class="mood">Conflicted</p></div>
+                <p class="mood-note">A look that seems right in theory may not feel right on the body.</p>
+                <dl>
+                  <dt>Pain point</dt><dd>Competing needs and second-guessing</dd>
+                  <dt>Opportunity</dt><dd>Help assess comfort and contextual fit together.</dd>
+                </dl>
+              </li>
+              <li style="--mood: .53">
+                <h4>Select &amp; adjust</h4>
+                <div class="mood-zone"><p class="mood">Rushed → relieved</p></div>
+                <p class="mood-note">Time pressure may limit adjustments; the outfit must still be acceptable.</p>
+                <dl>
+                  <dt>Pain point</dt><dd>Limited refinement time</dd>
+                  <dt>Opportunity</dt><dd>Make last-minute adjustments and backup choices easier.</dd>
+                </dl>
+              </li>
+              <li style="--mood: 1">
+                <h4>Wear &amp; reflect</h4>
+                <div class="mood-zone"><p class="mood">Mostly satisfied</p></div>
+                <p class="mood-note">The outfit’s real success becomes clear while wearing it through the day.</p>
+                <dl>
+                  <dt>Pain point</dt><dd>Changing comfort / conditions</dd>
+                  <dt>Opportunity</dt><dd>Capture what worked without burdensome logging.</dd>
+                </dl>
+              </li>
+            </ol>
+            <svg class="journey-curve" viewBox="0 0 1000 176" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M100 85.3C200 85.3 200 43 300 43S400 116 500 116 600 65.1 700 65.1 800 20 900 20" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <div class="panel panel--figure">
+        <figure class="wrap journey-map">
+            <a href="assets/journey-map.png" aria-label="Open the original journey map at full size">
+              <img src="assets/journey-map.png" width="2584" height="1800" alt="Original M2 Daily Outfit Experience journey map, showing Taylor’s actions, evidence, touchpoints, emotions, and design opportunities across five stages.">
+            </a>
+            <figcaption>Original M2 journey map, summarized above. <a href="assets/journey-map.png">Open the full-size image</a>.</figcaption>
+        </figure>
+      </div>
+
+      <section id="enactments" class="panel">
+        <div class="wrap">
+          <div class="head head--top">
+            <h3 class="title">What we learned from two user enactments</h3>
+            <p class="lead">Participants used printed hanger tags and a companion app prototype to simulate choosing an outfit at their closet. We observed how they read the tags, when they turned to the app, and whether the suggestions still fit when the weather changed.</p>
+          </div>
+          <div class="enact">
+            <figure class="enact-photo">
+              <img src="assets/enactment.jpg" width="778" height="1350" alt="A participant points to a scenario card beside printed hanger tags labelled Dirty, Rarely worn, Suggested, Available, and Swap in">
+              <figcaption class="photo-tag">Printed hanger tags</figcaption>
+            </figure>
+            <p class="label enact-seen" aria-hidden="true">What we observed</p>
+            <p class="label enact-shaped" aria-hidden="true">How it shaped the design</p>
+            <article>
+              <div class="seen"><h4>Garment labels can be ambiguous</h4><p>One participant read “frequently worn” as a sign of dirtiness. The other read it as a sign of comfort.</p></div>
+              <p class="shaped">Show one clear status with a short reason. A dirty status takes priority.</p>
+            </article>
+            <article>
+              <div class="seen"><h4>People want different levels of help</h4><p>One participant tried suggestions first. The other started without them.</p></div>
+              <p class="shaped">Let people choose how much help they get with Facts, Picks, or Outfit.</p>
+            </article>
+            <article>
+              <div class="seen"><h4>Forecast changes affect outfit choices</h4><p>One participant preferred the app when rain was coming. A participant skipped suggestions that stayed the same after the forecast changed.</p></div>
+              <p class="shaped">Use the day’s forecast to update suggestions and show why an item fits the current conditions.</p>
+            </article>
+          </div>
+          <p class="note">Two enactments is a small number, so we treat these findings as early signals.</p>
         </div>
       </section>
     </section>
 
-    <section id="system" class="system-section">
-      <div class="wrap section">
-        <h2>Three ways Smart Hanger helps</h2>
+    <section id="system" class="panel band-ink">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="label">Final system concept</p>
+            <h2>Three ways Smart Hanger helps</h2>
+          </div>
+          <p class="intro">Based on our findings, we propose a hanger display and companion app that help you pick a weather-ready outfit from clothes you already own. Each key feature comes from something we saw in the user enactments.</p>
+        </div>
         <div class="features">
           <article>
-            <img src="assets/display.jpg" width="1272" height="848" alt="Concept close-up of the hanger display with 48°F weather and a Recommended status" loading="lazy">
-            <div><h3>Status at a glance</h3><p>See the weather, one garment status, and a short reason.</p></div>
+            <img class="feature-visual" src="assets/display.jpg" width="1272" height="848" alt="Concept close-up of the hanger display with 48°F weather and a Recommended status">
+            <h3>Status at a glance</h3>
+            <p>See the weather, one garment status, and a short reason. A dirty status always shows first.</p>
+            <p class="found"><strong>What we found:</strong> Two people read “frequently worn” in opposite ways.</p>
           </article>
           <article>
-            <div class="guide-visual">
-              <strong>How much help?</strong>
-              <ul><li>Facts</li><li>Picks</li><li>Outfit</li></ul>
+            <div class="feature-visual demo guide" role="radiogroup" aria-labelledby="guide-q">
+              <p class="demo-title" id="guide-q">How much help?</p>
+              <input type="radio" name="guide" id="guide-facts">
+              <input type="radio" name="guide" id="guide-picks" checked>
+              <input type="radio" name="guide" id="guide-outfit">
+              <div class="guide-tabs">
+                <label for="guide-facts">Facts</label>
+                <label for="guide-picks">Picks</label>
+                <label for="guide-outfit">Outfit</label>
+              </div>
+              <div class="guide-rack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="guide-out">
+                <span data-level="facts">Basic facts</span>
+                <span data-level="picks">Highlighted picks</span>
+                <span data-level="outfit">A full outfit suggestion</span>
+              </p>
             </div>
-            <div><h3>Adjustable guidance</h3><p>Choose basic facts, highlighted picks, or a full outfit suggestion. You decide what to wear.</p></div>
+            <h3>Adjustable guidance</h3>
+            <p>Choose basic facts, highlighted picks, or a full outfit suggestion. You decide what to wear.</p>
+            <p class="found"><strong>What we found:</strong> One person tried the suggestions first. The other didn’t.</p>
           </article>
           <article>
-            <div class="closet-visual">
-              <strong>Closet</strong>
-              <ul><li><span>Navy blazer</span><span>Suggested</span></li><li><span>Olive overshirt</span><span>Rarely worn</span></li></ul>
+            <div class="feature-visual demo closet" role="radiogroup" aria-labelledby="closet-q">
+              <p class="demo-title" id="closet-q">Closet</p>
+              <ul role="list">
+                <li><label><input type="radio" name="piece" checked><span class="piece-led" aria-hidden="true"></span><span class="piece-name">Navy blazer</span><span class="chip chip--suggested">Suggested</span></label></li>
+                <li><label><input type="radio" name="piece"><span class="piece-led" aria-hidden="true"></span><span class="piece-name">Grey crewneck sweater</span><span class="chip chip--frequent">Frequently worn</span></label></li>
+                <li><label><input type="radio" name="piece"><span class="piece-led" aria-hidden="true"></span><span class="piece-name">Olive overshirt</span><span class="chip chip--rare">Rarely worn</span></label></li>
+                <li><label><input type="radio" name="piece"><span class="piece-led" aria-hidden="true"></span><span class="piece-name">Black jeans</span><span class="chip chip--dirty">Dirty</span></label></li>
+              </ul>
             </div>
-            <div><h3>Closet planning</h3><p>Browse your wardrobe and compare outfit options for the day ahead.</p></div>
+            <h3>Closet planning</h3>
+            <p>Browse your wardrobe and compare outfit options for the day ahead. Pick an outfit and its hanger lights up.</p>
+            <p class="found"><strong>What we found:</strong> With rain coming, one person preferred the app.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="prototype" class="wrap section prototype">
-      <h2>What we prototyped</h2>
-      <div class="split">
-        <figure>
-          <div class="prototype-photos">
-            <img src="assets/prototype-handheld.jpg" alt="A team member holds up the wired hanger and its TFT screen enclosure" width="631" height="845" loading="lazy">
-            <img src="assets/prototype.jpg" width="636" height="848" alt="The same hanger installed among garments on a closet rod" loading="lazy">
+    <section id="prototype">
+      <div class="panel">
+        <div class="wrap">
+          <div class="head">
+            <h2>What we prototyped</h2>
+            <p class="intro">The prototype covers status at a glance on one working hanger and closet planning in a working app. A signal from the app lights up the hanger and connects the two.</p>
           </div>
-          <figcaption>The wired TFT prototype in hand and on a closet rod</figcaption>
-        </figure>
-        <div>
-          <h3>M4 live demo</h3>
-          <p>We mounted a small TFT screen on the hanger. During the demo, a teammate sent the signal manually through the app to stand in for the proposed rod reader and recommendation rules.</p>
-          <ol class="use-flow">
-            <li><strong>Check the closet.</strong> Read the forecast and garment status on the hanger.</li>
-            <li><strong>Compare outfits.</strong> Browse suggestions for the hangout in the app.</li>
+          <div class="proto-grid">
+            <figure>
+              <div class="prototype-photos">
+                <img src="assets/prototype-handheld.jpg" alt="A team member holds up the wired hanger and its TFT screen enclosure" width="631" height="845">
+                <img src="assets/prototype.jpg" width="636" height="848" alt="The same hanger installed among garments on a closet rod">
+              </div>
+              <figcaption>The wired TFT prototype in hand and on a closet rod</figcaption>
+            </figure>
+            <div>
+              <h3>M4 live demo</h3>
+              <p>We built one working hanger and mounted a small TFT screen on it. The demo followed a student at home getting ready for a casual hangout with friends. A teammate sent the signal manually through the app to stand in for the proposed rod reader and recommendation rules.</p>
+              <ol class="use-flow">
+                <li><strong>Check the closet.</strong> Read the forecast and garment status on the hanger.</li>
+                <li><strong>Compare outfits.</strong> Browse suggestions for the hangout in the app.</li>
+                <li><strong>Find the hanger.</strong> It lights up when you pick the outfit.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="wrap app-prototype">
+          <div class="build-notes">
+            <div>
+              <h3 class="title">Building the hardware</h3>
+              <p>We started on a breadboard to get the screen and the processor working together. Then we found that they didn’t fit in the box we had measured for them. A Jolen creme bleach box turned out to be the right size, so it became the housing for the working hanger.</p>
+            </div>
+            <div>
+              <h3 class="title">Working mobile app</h3>
+              <p>We built a fully functioning companion app for the prototype. It recommends outfits for the next calendar event, explains why each one works for the weather, and lists every garment in the closet with its status.</p>
+              <p>Its <strong>Find a piece</strong> control sends a signal that lights up the physical hanger so you can spot the garment in the closet.</p>
+            </div>
+          </div>
+          <figure>
+            <a href="assets/mobile-app-prototype.png" aria-label="Open the app screens at full size">
+              <img src="assets/mobile-app-prototype.png" width="2010" height="1006" alt="Four mobile app screens showing outfit recommendations, Find a piece sending a hanger signal, the closet, and the profile">
+            </a>
+            <figcaption>Screens from the working companion app. <a href="assets/mobile-app-prototype.png">View the app screens at full size</a>.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div id="experience" class="panel">
+        <div class="wrap">
+          <div class="video-slot">
+            <span class="video-play" aria-hidden="true"></span>
+            <div>
+              <h3>Experience video</h3>
+              <p>The Milestone 5 video is pending.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proposal" class="band-sage">
+      <div class="panel">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <p class="label">Ideal system proposal</p>
+              <h2>How the full system would work</h2>
+            </div>
+            <p class="intro">During setup, users pair garments with hangers. A shared wardrobe record tracks wear and laundry. Weather and calendar context help the system select a status and reason for the hanger and guide outfit suggestions in the app. Because the hanger and the app use the same record, they stay in sync.</p>
+          </div>
+          <figure class="architecture">
+            <div class="arch">
+              <p class="arch-head arch-head--person">Person</p>
+              <p class="arch-head arch-head--uses">What they use</p>
+              <div class="arch-box arch-user">
+                <svg class="arch-person" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="10" r="9"/><rect x="2" y="23" width="36" height="15" rx="3"/></svg>
+                <h4>User</h4>
+                <p>Setup: add clothes and pair each with a hanger</p>
+                <p>Daily: read hangers, pick outfits, mark laundry</p>
+              </div>
+              <span class="arch-link arch-link--hanger" aria-hidden="true"><i class="arrow arrow--both"></i></span>
+              <span class="arch-link arch-link--app" aria-hidden="true"><i class="arrow arrow--both"></i></span>
+              <div class="arch-box arch-hanger">
+                <h4>Smart hanger</h4>
+                <p>Shows weather, status, and a reason</p>
+              </div>
+              <div class="arch-box arch-app">
+                <h4>Companion app</h4>
+                <p>Shows the closet, plans, and guidance level</p>
+              </div>
+              <span class="arch-link arch-link--record" aria-hidden="true"><i class="arrow arrow--left"></i><i class="arrow arrow--both"></i></span>
+              <div class="arch-right">
+                <div class="arch-box arch-record">
+                  <h4>Wardrobe record and rules</h4>
+                  <p>Tracks wear and laundry, then picks one status and a reason</p>
+                </div>
+                <div class="arch-context">
+                  <i class="arrow arrow--up" aria-hidden="true"></i>
+                  <div class="arch-box">
+                    <h4>Weather and calendar</h4>
+                    <p>Add the day’s context</p>
+                  </div>
+                </div>
+              </div>
+              <p class="arch-demo"><strong>In the demo,</strong> a teammate signals the hanger from the app, standing in for the rod reader and the recommendation rules.</p>
+              <p class="sr-only">Connections: the user reads and updates both the smart hanger and the companion app. The wardrobe record sends a status to the smart hanger and stays in sync with the companion app. Weather and calendar feed the wardrobe record.</p>
+            </div>
+            <a class="arch-image" href="assets/architecture.jpg"><img src="assets/architecture.jpg" width="1600" height="900" alt="High-level system diagram showing the user, shared wardrobe record and rules, weather and calendar inputs, hanger display, and companion app"></a>
+            <figcaption>Proposed architecture from the M4 presentation. <a href="assets/architecture.jpg">Open the original slide</a>.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="wrap">
+          <div class="head head--top">
+            <h3 class="title">When we expect it</h3>
+            <p class="lead">The later dates are our assumptions. The first version doesn’t depend on them.</p>
+          </div>
+          <ol class="roadmap">
+            <li class="is-now">
+              <svg viewBox="0 0 48 44" aria-hidden="true" focusable="false"><path transform="translate(0 -1) scale(2)" stroke-width=".85" d="M12 7.2V5.9c0-.9 1.9-1.1 1.9-2.6A1.9 1.9 0 0 0 12 1.4a1.9 1.9 0 0 0-1.9 1.9M12 7.2l9.6 6.9c1 .7.5 2.3-.7 2.3H3.1c-1.2 0-1.7-1.6-.7-2.3L12 7.2Z"/><rect class="fill-surface" x="16.5" y="27" width="15" height="15" rx="2.5"/><rect class="fill-ink" x="20.5" y="31" width="7" height="7" rx="1"/></svg>
+              <strong>Now</strong>
+              <p>A core version built from off-the-shelf parts.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 44" aria-hidden="true" focusable="false"><path transform="translate(0 -1) scale(2)" stroke-width=".85" d="M12 7.2V5.9c0-.9 1.9-1.1 1.9-2.6A1.9 1.9 0 0 0 12 1.4a1.9 1.9 0 0 0-1.9 1.9M12 7.2l9.6 6.9c1 .7.5 2.3-.7 2.3H3.1c-1.2 0-1.7-1.6-.7-2.3L12 7.2Z"/><rect class="fill-surface" x="19" y="28" width="10" height="14" rx="1.5"/><path stroke-width="1.3" d="M21.8 33h4.4M21.8 36.5h4.4"/></svg>
+              <strong>In about 5 years</strong>
+              <p>Hanger tags that use e-ink and run without batteries.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 44" aria-hidden="true" focusable="false"><path d="M17 5 6 11l4 8 5-2.5V40h18V16.5l5 2.5 4-8-11-6c-1.5 4-12.5 4-14 0Z"/><circle class="fill-ink" cx="24" cy="27.5" r="2.2"/><path stroke-width="1.3" d="M19.8 24a6 6 0 0 1 8.4 0M17 21.2a10 10 0 0 1 14 0"/></svg>
+              <strong>In about 10 years</strong>
+              <p>Sensors woven into the clothes themselves, so you might not need the hanger at all.</p>
+            </li>
           </ol>
         </div>
       </div>
-      <div class="app-prototype">
-        <div>
-          <h3>Working mobile app</h3>
-          <p>We built a fully functioning companion app for the prototype. Its <strong>Find a piece</strong> control sends a signal that lights up the physical hanger so you can spot the garment in the closet.</p>
+    </section>
+
+    <section id="reflection">
+      <div class="panel">
+        <div class="wrap">
+          <div class="head">
+            <h2>Reflection</h2>
+            <p class="intro">The prototype let us demonstrate the interaction, while automatic updates still need testing.</p>
+          </div>
+          <div class="reflection-points">
+            <article>
+              <h3>Limitations</h3>
+              <ul>
+                <li><strong>Early evidence.</strong> Two user enactments is a small number, so we treat those results as early signals.</li>
+                <li><strong>A simpler demo.</strong> We built one working hanger, and a teammate signaled it from the app. The rod reader and recommendation rules are still untested.</li>
+                <li><strong>A bulky housing.</strong> The screen and processor didn’t fit the box we first measured for them, so the working hanger is wired and bulkier than the concept render.</li>
+                <li><strong>Assumed timelines.</strong> The five- and ten-year versions rest on our own assumptions.</li>
+              </ul>
+            </article>
+            <article>
+              <h3>What prototyping taught us</h3>
+              <ul>
+                <li><strong>A label needs a reason.</strong> Two people read the printed “frequently worn” tag in opposite ways, so each hanger shows one status with a short reason.</li>
+                <li><strong>The hanger and the app do different jobs.</strong> One participant called the hanger “more straightforward” but preferred the app when unexpected weather was coming. The light on the hanger connects the two.</li>
+                <li><strong>Hardware shapes the form.</strong> The screen and processor worked on a breadboard, then didn’t fit the housing we had planned. Fitting them changed how the hanger looks.</li>
+              </ul>
+            </article>
+            <figure class="built">
+              <div class="built-pair">
+                <div>
+                  <img class="built-render" src="assets/hanger.jpg" width="1272" height="848" alt="Concept render of a slim white hanger with a small screen">
+                  <span class="photo-tag">Concept render</span>
+                </div>
+                <div>
+                  <img class="built-photo" src="assets/prototype-handheld.jpg" width="631" height="845" alt="A team member holds up the wired hanger and its screen enclosure">
+                  <span class="photo-tag">Working hanger</span>
+                </div>
+              </div>
+              <figcaption>The working hanger is wired and bulkier than the concept render.</figcaption>
+            </figure>
+          </div>
         </div>
-        <figure>
-          <img src="assets/mobile-app-prototype.png" width="2010" height="1006" alt="Four mobile app screens showing outfit recommendations, Find a piece sending a hanger signal, the closet, and the profile" loading="lazy">
-          <figcaption><a href="assets/mobile-app-prototype.png">View the app screens at full size</a></figcaption>
-        </figure>
       </div>
-      <div id="experience" class="video-slot">
-        <h3>Experience video</h3>
-        <p>The Milestone 5 video is pending.</p>
-      </div>
-    </section>
 
-    <section id="proposal" class="system-section">
-      <div class="wrap section">
-        <h2>How the full system would work</h2>
-        <p class="intro">During setup, users pair garments with hangers. A shared wardrobe record tracks wear and laundry. Weather and calendar context help the system select a status and reason for the hanger and guide outfit suggestions in the app.</p>
-        <figure class="architecture">
-          <a href="assets/architecture.jpg"><img src="assets/architecture.jpg" width="1600" height="900" alt="High-level system diagram showing the user, shared wardrobe record and rules, weather and calendar inputs, hanger display, and companion app" loading="lazy"></a>
-          <figcaption>Proposed architecture from the M4 presentation</figcaption>
-        </figure>
-        <p>We envisioned a core version using off-the-shelf parts, with battery-free e-ink tags and sensors woven into clothing as longer-term possibilities.</p>
+      <div class="panel">
+        <div class="wrap next">
+          <article class="next-steps">
+            <h3 class="title">Next steps</h3>
+            <ul>
+              <li>Connect the forecast to the recommendation rules, then see whether users understand a status change and can make a quick outfit swap.</li>
+              <li>Build a more complete connection between the app and the hanger’s processor to replace the manual signal.</li>
+              <li>Design a sleeker housing for the screen and processor.</li>
+            </ul>
+          </article>
+          <section id="accessibility" class="access">
+            <h3 class="title">Accessibility</h3>
+            <div class="access-group">
+              <h4>Low vision</h4>
+              <p class="barrier">People with low vision may struggle to read the small hanger display or find a light on a crowded closet rod.</p>
+              <p>We would test larger, high-contrast text and make every status available in the app with screen-reader labels. Text, icons, and optional sound or vibration could reinforce the locating cue.</p>
+            </div>
+            <div class="access-group">
+              <h4>Reach, strength, and dexterity</h4>
+              <p class="barrier">People with limited reach, strength, or dexterity may have trouble handling a hanger, pairing garments, or reaching a physical control.</p>
+              <p>We would let people pair items and mark laundry in the app, make touch targets large, and test the physical controls with users who have different reach and grip needs.</p>
+            </div>
+          </section>
+        </div>
       </div>
-    </section>
-
-    <section id="reflection" class="wrap section">
-      <h2>Reflection</h2>
-      <p class="intro">The prototype let us demonstrate the interaction, while automatic updates still need testing. Next, we would connect the forecast to the recommendation rules and see whether users understand a status change and can make a quick outfit swap.</p>
-      <h3>Accessibility</h3>
-      <p>People with low vision may struggle to read the small hanger display or find a light on a crowded closet rod. We would test larger, high-contrast text and make every status available in the app with screen-reader labels. Text, icons, and optional sound or vibration could reinforce the locating cue.</p>
-      <p>People with limited reach, strength, or dexterity may have trouble handling a hanger, pairing garments, or reaching a physical control. We would let people pair items and mark laundry in the app, make touch targets large, and test the physical controls with users who have different reach and grip needs.</p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap section">
+  <footer id="appendix" class="site-footer panel">
+    <div class="wrap">
       <h2>Appendix</h2>
-      <ul class="resources">
-        <li><a href="https://docs.google.com/document/d/1JG6S0ymD_89I_pEhBNVHkyW73B-oJh4HB7sWJNPgE40/edit?usp=drive_link">Milestone 1 report</a></li>
-        <li><a href="https://docs.google.com/presentation/d/1t6RVb4D0Z3gpxbvOHec3as1mlty7cGRZmLg9xiFvYXU/edit?usp=drive_link">Milestone 2 formative research presentation</a></li>
-        <li><a href="https://docs.google.com/document/d/1FHCQsircGlwiM_LX2PPIyYBqQV7N66H7Zc3iuGevCTM/edit?tab=t.6qeog34eudt2">Milestone 3 report</a></li>
-        <li><a href="https://docs.google.com/presentation/d/1dZO_JVBGSnNzbzZaj3rfEJUJrySwnSz4QLKOas_y0PY/edit?usp=drive_link">Milestone 4 Smart Hanger presentation</a></li>
-        <li><a href="assets/architecture.jpg">High-level architecture diagram</a></li>
-        <li><a href="https://drive.google.com/drive/folders/1zhvQ7YpGWUe6apCgEryJf4t_4KFfi5_k?usp=drive_link">Milestone 4 prototype code</a></li>
-      </ul>
+      <div class="resources">
+        <div>
+          <h3 class="label">Earlier milestones</h3>
+          <ul>
+            <li><a href="https://docs.google.com/document/d/1JG6S0ymD_89I_pEhBNVHkyW73B-oJh4HB7sWJNPgE40/edit?usp=drive_link">Milestone 1 report</a></li>
+            <li><a href="https://docs.google.com/presentation/d/1t6RVb4D0Z3gpxbvOHec3as1mlty7cGRZmLg9xiFvYXU/edit?usp=drive_link">Milestone 2 formative research presentation</a></li>
+            <li><a href="https://docs.google.com/document/d/1FHCQsircGlwiM_LX2PPIyYBqQV7N66H7Zc3iuGevCTM/edit?tab=t.6qeog34eudt2">Milestone 3 report</a></li>
+            <li><a href="https://docs.google.com/presentation/d/1dZO_JVBGSnNzbzZaj3rfEJUJrySwnSz4QLKOas_y0PY/edit?usp=drive_link">Milestone 4 Smart Hanger presentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">Prototype materials</h3>
+          <ul>
+            <li><a href="assets/architecture.jpg">High-level architecture diagram</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1zhvQ7YpGWUe6apCgEryJf4t_4KFfi5_k?usp=drive_link">Milestone 4 prototype code</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="colophon"><span>Smart Hanger, SI 612 Team 4</span><a href="#top">Back to top</a></p>
     </div>
   </footer>
 </body>
